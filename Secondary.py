@@ -167,3 +167,51 @@ joblib.dump(model, "supplier_model.pkl")
 loaded_model = joblib.load("supplier_model.pkl")
 
 ######################## UP file name: supplier_model.pkl is already saved ########################
+
+## EXPLANATION ##
+def explain_supplier(delivery, quality, history):
+    reasons = []
+    if delivery >= 70:
+        reasons.append(
+            f"Delivery Risk is {delivery} (Very High)"
+        )
+    if quality >= 70:
+        reasons.append(
+            f"Quality Risk is {quality} (Very High)"
+        )
+    if history >= 70:
+        reasons.append(
+            f"Historical Risk is {history} (Very High)"
+        )
+    if not reasons:
+        reasons.append("All risk factors are within acceptable limits.")
+
+    return reasons
+
+
+## COST COMPARISON ##
+
+df["Cost Comparison Score"] = df["Risk_Score"] / df["Product_Price"]
+product_groups = df.groupby("Product_Name")
+for product, group in product_groups:
+
+    print("\n==========================")
+    print("Product:", product)
+    print("==========================")
+
+    comparison = group.sort_values("Cost Comparison Score")
+
+    print(comparison[
+        [
+            "Supplier_Name",
+            "Product_Price",
+            "Risk_Score",
+            "Cost Comparison Score"
+        ]
+    ])
+
+    best_supplier = comparison.iloc[0]
+
+    print("\nRecommended Supplier:")
+    print(best_supplier["Supplier_Name"])
+

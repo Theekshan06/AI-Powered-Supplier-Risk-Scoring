@@ -167,7 +167,47 @@ def explain_supplier(delivery, quality, history):
 
 
 ## COST COMPARISON ##
-print(df.groupby("Product_Name").size())
+
+from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+df["Normalized_Price"] = scaler.fit_transform(df[["Product_Price"]])
+df["Normalized_Risk"] = scaler.fit_transform(df[["Risk_Score"]])
+
+# Balanced Supplier Score
+df["Supplier_Score"] = (
+    0.5 * df["Normalized_Risk"] +
+    0.5 * df["Normalized_Price"]
+) # Lower score is better
+products = df.groupby("Product_Name")
+
+for product, group in products:
+
+    print("\n===================================")
+    print("Product:", product)
+    print("===================================")
+
+    comparison = group.sort_values("Supplier_Score")
+
+    print(comparison[
+        [
+            "Supplier_Name",
+            "Product_Price",
+            "Risk_Score",
+            "Supplier_Score"
+        ]
+    ])
+
+    best_supplier = comparison.iloc[0]
+
+    print("\n Recommended Supplier")
+
+    print("Supplier :", best_supplier["Supplier_Name"])
+    print("Price    :", best_supplier["Product_Price"])
+    print("Risk     :", best_supplier["Risk_Category"])
+    print("Score    :", round(best_supplier["Supplier_Score"],3))
+
+
 
 
 
