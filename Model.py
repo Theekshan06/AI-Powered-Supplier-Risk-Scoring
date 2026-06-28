@@ -198,22 +198,50 @@ for product, group in products:
         ]
     ])
 
-    best_supplier = comparison.iloc[0]
+## RECOMMENDATION ENGINE ##
 
-    print("\n Recommended Supplier")
+print("\n==============================")
+print("SUPPLIER RECOMMENDATION")
+print("==============================")
 
-    print("Supplier :", best_supplier["Supplier_Name"])
-    print("Price    :", best_supplier["Product_Price"])
-    print("Risk     :", best_supplier["Risk_Category"])
-    print("Score    :", round(best_supplier["Supplier_Score"],3))
+RISK_THRESHOLD = 10   # Maximum acceptable risk difference
 
+for product, group in df.groupby("Product_Name"):
 
+    print(f"\n========== {product} ==========")
 
+    # Step 1: Prefer Green suppliers
+    green = group[group["Risk_Category"] == "Green"]
 
+    if not green.empty:
+        candidates = green
+    else:
+        amber = group[group["Risk_Category"] == "Amber"]
 
+        if not amber.empty:
+            candidates = amber
+        else:
+            candidates = group
 
-### NOTES: 
-# 1) Cost Comparision
-# 2) Recommendation System
-# 3) Supplier Performance Analysis
-# 4) Backend and frontend   ###
+    # Step 2: Find the supplier with the lowest risk
+    min_risk = candidates["Risk_Score"].min()
+
+    # Step 3: Suppliers whose risk is close to the minimum
+    close_risk = candidates[
+        candidates["Risk_Score"] <= min_risk + RISK_THRESHOLD
+    ]
+
+    # Step 4: Among them, choose the cheapest
+    recommended = close_risk.loc[
+        close_risk["Product_Price"].idxmin()
+    ]
+
+    print(recommended[
+        [
+            "Supplier_Name",
+            "Product_Price",
+            "Risk_Score",
+            "Risk_Category"
+        ]
+    ])
+

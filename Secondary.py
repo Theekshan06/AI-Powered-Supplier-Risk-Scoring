@@ -191,27 +191,80 @@ def explain_supplier(delivery, quality, history):
 
 ## COST COMPARISON ##
 
-df["Cost Comparison Score"] = df["Risk_Score"] / df["Product_Price"]
-product_groups = df.groupby("Product_Name")
-for product, group in product_groups:
+from sklearn.preprocessing import MinMaxScaler
 
-    print("\n==========================")
+scaler = MinMaxScaler()
+df["Normalized_Price"] = scaler.fit_transform(df[["Product_Price"]])
+df["Normalized_Risk"] = scaler.fit_transform(df[["Risk_Score"]])
+
+# Balanced Supplier Score
+df["Supplier_Score"] = (
+    0.5 * df["Normalized_Risk"] +
+    0.5 * df["Normalized_Price"]
+) # Lower score is better
+products = df.groupby("Product_Name")
+
+for product, group in products:
+
+    print("\n===================================")
     print("Product:", product)
-    print("==========================")
+    print("===================================")
 
-    comparison = group.sort_values("Cost Comparison Score")
+    comparison = group.sort_values("Supplier_Score")
 
     print(comparison[
         [
             "Supplier_Name",
             "Product_Price",
             "Risk_Score",
-            "Cost Comparison Score"
+            "Supplier_Score"
         ]
     ])
 
-    best_supplier = comparison.iloc[0]
+## RECOMMENDATION ENGINE ##
 
-    print("\nRecommended Supplier:")
-    print(best_supplier["Supplier_Name"])
+print("\n==============================")
+print("SUPPLIER RECOMMENDATION")
+print("==============================")
+
+RISK_THRESHOLD = 10   # Maximum acceptable risk difference
+
+for product, group in df.groupby("Product_Name"):
+
+    print(f"\n========== {product} ==========")
+
+    # Step 1: Prefer Green suppliers
+    green = group[group["Risk_Category"] == "Green"]
+
+    if not green.empty:
+        candidates = green
+    else:
+        amber = group[group["Risk_Category"] == "Amber"]
+
+        if not amber.empty:
+            candidates = amber
+        else:
+            candidates = group
+
+    # Step 2: Find the supplier with the lowest risk
+    min_risk = candidates["Risk_Score"].min()
+
+    # Step 3: Suppliers whose risk is close to the minimum
+    close_risk = candidates[
+        candidates["Risk_Score"] <= min_risk + RISK_THRESHOLD
+    ]
+
+    # Step 4: Among them, choose the cheapest
+    recommended = close_risk.loc[
+        close_risk["Product_Price"].idxmin()
+    ]
+
+    print(recommended[
+        [
+            "Supplier_Name",
+            "Product_Price",
+            "Risk_Score",
+            "Risk_Category"
+        ]
+    ])
 
