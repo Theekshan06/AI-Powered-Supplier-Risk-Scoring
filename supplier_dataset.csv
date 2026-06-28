@@ -1,0 +1,51 @@
+Supplier_ID,Supplier_Name,Product_Name,Product_Price,Delivery_Performance,Average_Delay,Quality_Score,Defect_Rate,Historical_Incidents
+SUP-1000,Catalyst Components Inc.,Plastic Containers,138.36,100.0,0.3,61.4,4.08,2
+SUP-1001,Sterling Components Inc.,Aluminum Sheets,125.84,89.0,2.3,75.9,2.37,2
+SUP-1002,Global Distribution,Ceramic Tiles,88.3,78.7,3.4,82.2,0.67,1
+SUP-1003,Anchor Logistics,Printed Labels,113.29,79.8,3.7,86.9,2.0,2
+SUP-1004,Summit Distribution,Plastic Containers,281.26,85.1,4.6,100.0,0.94,2
+SUP-1005,Quantum Traders,Steel Rods,204.9,88.8,3.4,82.7,2.57,1
+SUP-1006,Atlas Group,Aluminum Sheets,37.12,85.6,1.5,99.9,0.0,0
+SUP-1007,Nova Traders,Printed Labels,130.69,90.0,1.1,74.4,2.75,1
+SUP-1008,Summit Industries,Glass Panels,127.2,83.5,2.6,81.0,2.15,4
+SUP-1009,Apex Supplies Co.,Packaging Boxes,349.67,86.8,0.5,72.9,1.95,1
+SUP-1010,Meridian Exports,Ceramic Tiles,357.57,94.6,0.0,71.8,2.91,3
+SUP-1011,Pioneer Traders,Ceramic Tiles,78.3,74.4,2.6,76.8,2.86,0
+SUP-1012,Vanguard Group,LED Modules,498.88,86.1,1.2,76.6,2.72,1
+SUP-1013,Prime Components Inc.,Hydraulic Hoses,137.06,86.1,3.7,72.8,2.16,3
+SUP-1014,Sterling Industries,Adhesive Tapes,488.42,94.2,0.1,73.4,2.23,3
+SUP-1015,Falcon Materials Ltd.,Glass Panels,208.46,82.7,1.9,93.2,1.08,1
+SUP-1016,Unity Manufacturing,Battery Cells,21.36,91.5,2.3,100.0,0.32,0
+SUP-1017,Anchor Group,Paint Cans,175.81,96.0,0.2,74.0,1.47,0
+SUP-1018,Prime Group,Cotton Fabric,319.0,66.5,6.0,76.1,1.16,3
+SUP-1019,Pioneer Logistics,Aluminum Sheets,341.95,96.7,0.0,86.3,1.33,0
+SUP-1020,Apex Materials Ltd.,Glass Panels,267.81,75.1,2.3,100.0,0.0,0
+SUP-1021,Falcon Components Inc.,Hydraulic Hoses,226.65,74.1,4.8,81.0,1.75,1
+SUP-1022,Orion Exports,Ceramic Tiles,278.68,56.2,5.7,91.7,0.62,2
+SUP-1023,Crest Logistics,Ball Bearings,298.38,77.0,3.3,98.5,0.64,0
+SUP-1024,Crest Components Inc.,Cotton Fabric,45.02,85.0,1.8,84.1,1.64,0
+SUP-1025,Unity Distribution,Hydraulic Hoses,187.98,81.2,3.3,91.1,1.02,0
+SUP-1026,Vanguard Distribution,Glass Panels,124.87,80.4,2.7,87.3,0.6,4
+SUP-1027,Apex Manufacturing,Adhesive Tapes,402.55,73.9,4.2,92.4,0.0,2
+SUP-1028,Quantum Distribution,Circuit Boards,237.8,93.7,0.0,67.6,3.8,4
+SUP-1029,Horizon Manufacturing,LED Modules,491.79,94.6,2.9,82.5,2.82,1
+SUP-1030,Falcon Exports,Hydraulic Hoses,202.42,89.2,0.6,85.8,1.25,2
+SUP-1031,Global Components Inc.,Rubber Gaskets,409.13,66.1,6.9,85.6,1.56,0
+SUP-1032,Apex Traders,Industrial Bolts,400.18,100.0,0.1,93.6,0.8,0
+SUP-1033,Atlas Logistics,Industrial Bolts,79.61,86.5,2.4,85.4,2.3,0
+SUP-1034,Pioneer Materials Ltd.,Paint Cans,256.56,90.4,2.0,66.3,3.81,0
+SUP-1035,Pinnacle Industries,Ball Bearings,349.43,70.0,3.1,87.1,1.54,5
+SUP-1036,Falcon Distribution,Glass Panels,429.89,84.9,3.5,69.4,3.09,2
+SUP-1037,Sterling Supplies Co.,Steel Rods,166.35,89.1,1.3,71.6,2.87,1
+SUP-1038,Global Traders,Steel Rods,114.02,83.6,3.9,75.0,1.78,1
+SUP-1039,Quantum Components Inc.,Paint Cans,357.02,93.7,0.9,78.7,1.94,2
+SUP-1040,Quantum Manufacturing,Hydraulic Hoses,405.7,98.0,0.0,61.5,4.29,1
+SUP-1041,Nova Logistics,Packaging Boxes,177.59,71.6,3.4,93.4,0.54,3
+SUP-1042,Sterling Distribution,Plastic Containers,52.61,93.5,0.3,66.1,3.41,2
+SUP-1043,Atlas Exports,Glass Panels,470.56,88.9,2.3,98.8,0.0,1
+SUP-1044,Prime Distribution,Rubber Gaskets,201.8,85.0,1.2,66.5,3.57,4
+SUP-1045,Global Group,Copper Wire,261.29,69.3,3.1,95.4,0.0,5
+SUP-1046,Quantum Supplies Co.,Packaging Boxes,419.67,99.8,0.0,79.7,2.17,0
+SUP-1047,Pioneer Distribution,Aluminum Sheets,339.47,89.0,2.7,59.4,3.97,4
+SUP-1048,Falcon Industries,Steel Rods,368.93,67.2,7.2,67.5,2.38,6
+SUP-1049,Pinnacle Manufacturing,Adhesive Tapes,108.49,82.6,2.2,95.9,0.94,0
